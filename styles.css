@@ -650,3 +650,38 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
  .mobile-bracket-bottom>h3{order:3}
  .bracket-note{font-size:12px}
 }
+
+
+/* Standings cleanup: compact tabs, responsive table, stable mobile layout */
+.standings-tabs{display:flex;justify-content:flex-start;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px;padding:0;background:transparent}
+.standings-tab{flex:0 0 auto;width:auto;min-width:0;padding:8px 14px;border-radius:999px;font-size:13px;line-height:1.35;white-space:nowrap;box-shadow:0 2px 8px rgba(8,116,67,.06)}
+.standings-tab:focus-visible{outline:3px solid #82cba0;outline-offset:2px}
+.standings-panel{min-width:0;width:100%}
+.standings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.standings-card{min-width:0;overflow:hidden}
+.standings-card .table-wrap{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}
+.standings-card table{width:100%;border-collapse:separate;border-spacing:0}
+@media(max-width:760px){
+ .standings-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .standings-tabs{position:static;gap:7px;margin-bottom:12px;padding:0}
+ .standings-tab{flex:0 0 auto;padding:8px 12px;font-size:12px}
+ .standings-card h3{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 13px!important;font-size:15px}
+ .standings-card .table-wrap{overflow-x:hidden!important;border-radius:0 0 12px 12px}
+ .standings-card table{min-width:0!important;width:100%;table-layout:fixed;font-size:12px}
+ .standings-card th,.standings-card td{padding:10px 5px!important;text-align:center;white-space:normal;overflow-wrap:anywhere}
+ .standings-card th:nth-child(1),.standings-card td:nth-child(1){width:9%}
+ .standings-card th:nth-child(2),.standings-card td:nth-child(2){width:43%;text-align:right}
+ .standings-card th:nth-child(3),.standings-card td:nth-child(3){width:13%}
+ .standings-card th:nth-child(4),.standings-card td:nth-child(4),.standings-card th:nth-child(5),.standings-card td:nth-child(5){display:none}
+ .standings-card th:nth-child(6),.standings-card td:nth-child(6){width:14%}
+ .standings-card th:nth-child(7),.standings-card td:nth-child(7){width:21%}
+ .standings-card .team-name-cell .team-link,.standings-card .team-name-cell a{display:inline;line-height:1.45;overflow-wrap:anywhere}
+ .standings-card .qualification-tag{display:table;margin:4px 0 0;font-size:9px}
+ .bracket-shell{padding:12px;border-radius:15px}
+ .bracket-heading{margin-bottom:14px}
+ .bracket-heading p,.bracket-note{font-size:12px;line-height:1.7}
+ .mobile-qf-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .mobile-qf-pair .bracket-match{padding:7px 5px}
+ .mobile-qf-pair .bracket-side{font-size:10px;overflow-wrap:anywhere}
+}
+@media(min-width:761px) and (max-width:1000px){.standings-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.standings-card th,.standings-card td{padding:9px 7px}}
