@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#087443" />
+    <meta name="description" content="إدارة أحداث مباريات الدوري." />
+    <title>أحداث المباريات | دوري كتاب السيدة فاطمة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html"
+          ><span class="brand-logo"
+            ><img
+              src="LIGUE K1.png"
+              onerror="
+                this.style.display = 'none';
+                this.parentElement.innerHTML =
+                  '<span class=&quot;fallback-mark&quot;>ك</span>';
+              " /></span
+          ><span class="brand-copy"
+            ><strong>دوري كتاب السيدة فاطمة</strong
+            ><small>رحمها الله · النسخة الخامسة  </small></span
+          ></a
+        ><button
+          class="menu-toggle"
+          id="menuBtn"
+          aria-label="فتح القائمة"
+          aria-expanded="false"
+        >
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+        <nav class="main-nav" id="mainNav">
+          <a class="nav-link" href="index.html"
+            ><span class="nav-icon"
+              ><i data-lucide="house" aria-hidden="true"></i></span
+            ><span>الرئيسية</span></a
+          ><a class="nav-link" href="matches.html"
+            ><span class="nav-icon"
+              ><i data-lucide="goal" aria-hidden="true"></i></span
+            ><span>المباريات</span></a
+          ><a class="nav-link" href="standings.html"
+            ><span class="nav-icon"
+              ><i
+                data-lucide="chart-no-axes-column"
+                aria-hidden="true"
+              ></i></span
+            ><span>الترتيب</span></a
+          ><a class="nav-link" href="teams.html"
+            ><span class="nav-icon"
+              ><i data-lucide="users" aria-hidden="true"></i></span
+            ><span>الفرق</span></a
+          ><a class="nav-link" href="scorers.html"
+            ><span class="nav-icon"
+              ><i
+                data-lucide="chart-no-axes-column"
+                aria-hidden="true"
+              ></i></span
+            ><span>إحصائيات اللاعبين</span></a
+          ><a class="nav-link" href="admin.html"
+            ><span class="nav-icon"
+              ><i data-lucide="shield-check" aria-hidden="true"></i></span
+            ><span>الإدارة</span></a
+          >
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <section class="page-hero">
+        <div>
+          <span class="eyebrow green">اللجنة المنظمة</span>
+          <h1>أحداث المباريات</h1>
+          <p>تسجيل الأهداف والتمريرات الحاسمة والبطاقات والإصابات.</p>
+        </div>
+        <div class="page-hero-icon">
+          <i data-lucide="circle-dot" aria-hidden="true"></i>
+        </div>
+      </section>
+      <div class="admin-tabs">
+        <a href="admin-events.html" class="active">أحداث المباريات</a
+        ><a href="admin-register.html">تسجيل الفرق واللاعبين</a>
+      </div>
+      <div class="notice" id="connectionNotice">جاري التحقق من الاتصال…</div>
+      <section class="admin-grid" id="eventAdminForms" hidden>
+        <section class="section-block phase-admin" id="matchPhaseAdmin">
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <span class="admin-icon">⚽</span>
+              <div>
+                <h2>التحكم في حالة المباراة</h2>
+                <p>
+                  حدّد المباراة ثم استعمل الزر المناسب. التحديث كيبان للزوار.
+                </p>
+              </div>
+            </div>
+            <label
+              >المباراة<select id="phaseMatch">
+                <option value="">اختار المباراة للتحكم فالحالة</option>
+              </select></label
+            >
+            <div class="phase-buttons" id="phaseControls" hidden>
+              <button
+                type="button"
+                class="btn btn-green"
+                data-match-phase="first_half"
+              >
+                ▶ بداية المباراة</button
+              ><button
+                type="button"
+                class="btn btn-light"
+                data-match-phase="half_time"
+              >
+                ⏸ نهاية الشوط الأول</button
+              ><button
+                type="button"
+                class="btn btn-green"
+                data-match-phase="second_half"
+              >
+                ▶ بداية الشوط الثاني</button
+              ><button
+                type="button"
+                class="btn btn-light"
+                data-match-phase="finished"
+              >
+                ■ نهاية المباراة</button
+              ><button
+                type="button"
+                class="btn btn-light"
+                data-match-phase="penalties"
+                disabled
+                title="متاحة فقط عند التعادل"
+              >
+                ركلات الترجيح
+              </button>
+            </div>
+          </div>
+        </section>
+        <form id="addMatchForm" class="admin-card">
+          <div class="admin-card-head">
+            <span class="admin-icon"
+              ><i data-lucide="circle-dot" aria-hidden="true"></i
+            ></span>
+            <div>
+              <h2>إضافة مباراة</h2>
+              <p>حدد الفريقين وموعد المواجهة.</p>
+            </div>
+          </div>
+          <label>الفريق الأول<select id="matchHome" required></select></label
+          ><label>الفريق الثاني<select id="matchAway" required></select></label
+          ><label
+            >مرحلة المنافسة<select id="matchStage">
+              <option value="groups">دور المجموعات</option>
+              <option value="semifinal">نصف النهائي</option>
+              <option value="final">النهائي</option>
+            </select></label
+          ><label
+            >موعد المباراة<input
+              id="matchDate"
+              type="datetime-local"
+              required /></label
+          ><button class="btn btn-green full" type="submit">
+            حفظ المباراة
+          </button>
+        </form>
+        <form id="lineupForm" class="admin-card">
+          <div class="admin-card-head">
+            <span class="admin-icon">👥</span>
+            <div>
+              <h2>تشكيلة الفريق</h2>
+              <p>
+                اختار الخطة أولاً، ثم عيّن لاعباً لكل مركز. الحارس خارج هذه
+                التشكيلة.
+              </p>
+            </div>
+          </div>
+          <label
+            >الفريق<select id="lineupTeam" required>
+              <option value="">اختار الفريق</option>
+            </select></label
+          ><label
+            >الخطة التكتيكية<select id="lineupFormation" required>
+              <option value="2-2-1">2-2-1</option>
+              <option value="2-1-2">2-1-2</option>
+              <option value="1-2-2">1-2-2</option>
+              <option value="1-3-1">1-3-1</option>
+              <option value="3-1-1">3-1-1</option>
+              <option value="3-2">3-2</option>
+              <option value="2-3">2-3</option>
+              <option value="1-4">1-4</option>
+              <option value="4-1">4-1</option>
+            </select></label
+          >
+          <div id="lineupPositionFields" class="form-grid"></div>
+          <button class="btn btn-green full" type="submit">
+            حفظ تشكيلة الفريق
+          </button>
+        </form>
+        <form id="eventForm" class="admin-card">
+          <div class="admin-card-head">
+            <span class="admin-icon"
+              ><i data-lucide="clipboard-list" aria-hidden="true"></i
+            ></span>
+            <div>
+              <h2>تسجيل حدث</h2>
+              <p>اختار المباراة والحدث واللاعب.</p>
+            </div>
+          </div>
+          <label>المباراة<select id="eventMatch" required></select></label
+          ><label
+            >نوع الحدث<select id="eventType" required>
+              <option value="goal">هدف</option>
+              <option value="own_goal">هدف عكسي</option>
+              <option value="yellow">بطاقة صفراء</option>
+              <option value="red">بطاقة حمراء</option>
+              <option value="second_yellow">بطاقتان صفراوان (طرد)</option>
+              <option value="injury">إصابة</option>
+            </select></label
+          ><label
+            >الفريق المرتبط بالحدث<select
+              id="eventTeam"
+              required
+            ></select></label
+          ><label>اللاعب<select id="eventPlayer" required></select></label>
+          <div id="goalOptions">
+            <label
+              >نوع الهدف<select id="goalMethod">
+                <option value="normal">هدف عادي</option>
+                <option value="penalty">ضربة جزاء</option>
+                <option value="free_kick">ركلة حرة</option>
+              </select></label
+            ><label
+              >صاحب الأسيست<select id="eventAssist">
+                <option value="">بدون أسيست</option>
+              </select></label
+            >
+          </div>
+          <div class="form-grid">
+            <label
+              >وقت الحدث
+              <input
+                id="eventMinute"
+                type="text"
+                value="يتحدد تلقائياً من المؤقت"
+                readonly
+                aria-readonly="true" /></label
+            ><label
+              >الوقت بدل الضائع<input
+                id="eventAddedTime"
+                type="number"
+                min="0"
+                max="15"
+                placeholder="مثال: 2 لعرض 20+2′"
+            /></label>
+          </div>
+          <label
+            >ملاحظة <span class="field-hint">اختياري، مثل وصف الإصابة</span
+            ><input
+              id="eventDescription"
+              maxlength="160"
+              placeholder="تفاصيل إضافية" /></label
+          ><button class="btn btn-green full" type="submit">تسجيل الحدث</button>
+        </form>
+        <section class="admin-card">
+          <div class="admin-card-head">
+            <span class="admin-icon"
+              ><i data-lucide="history" aria-hidden="true"></i
+            ></span>
+            <div>
+              <h2>آخر الأحداث المسجلة</h2>
+              <p>سجل الأحداث المرتب حسب وقت التسجيل.</p>
+            </div>
+          </div>
+          <div class="event-log" id="eventLog"></div>
+        </section>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand-wrap">
+          <img
+            class="footer-mark"
+            src="LIGUE K1.png"
+            alt=""
+            onerror="this.style.display = 'none'"
+          /><a class="footer-brand" href="index.html">دوري كتاب السيدة فاطمة</a>
+        </div>
+        <p>الرياضة أخلاق، تعاون، وروح رياضية.</p>
+        <small>رحمها الله · النسخة الخامسة  </small>
+        <small class="footer-copyright"
+          >© <span>Abdelmoughit</span> — جميع الحقوق محفوظة</small
+        >
+        <div class="social-links" aria-label="روابط التواصل">
+          <a
+            href="https://www.facebook.com/share/1C9Z2YBMBb/?mibextid=wwXIfr"
+            target="_blank"
+            rel="noopener"
+            aria-label="Facebook"
+            title="Facebook"
+            ><i data-lucide="facebook"></i></a
+          ><a
+            href="https://www.instagram.com/kotabfatima?cplk=MThjeGsycDN3dWEwMw=="
+            target="_blank"
+            rel="noopener"
+            aria-label="Instagram"
+            title="Instagram"
+            ><i data-lucide="instagram"></i></a
+          ><a
+            href="https://wa.me/+212693943239"
+            target="_blank"
+            rel="noopener"
+            aria-label="WhatsApp"
+            title="WhatsApp"
+            ><i data-lucide="message-circle"></i></a
+          ><a
+            href="https://youtube.com/@kotabfatima?si=G_GAcABDcWDPLFBq"
+            target="_blank"
+            rel="noopener"
+            aria-label="YouTube"
+            title="YouTube"
+            ><i data-lucide="youtube"></i
+          ></a>
+        </div>
+        <br /><a class="footer-admin" href="admin.html">الإدارة</a>
+      </div>
+    </footer>
+    <nav class="mobile-nav" aria-label="التنقل السريع">
+      <a class="mobile-link" href="index.html"
+        ><span><i data-lucide="house" aria-hidden="true"></i></span
+        ><small>الرئيسية</small></a
+      ><a class="mobile-link" href="matches.html"
+        ><span><i data-lucide="goal" aria-hidden="true"></i></span
+        ><small>المباريات</small></a
+      ><a class="mobile-link" href="standings.html"
+        ><span
+          ><i data-lucide="chart-no-axes-column" aria-hidden="true"></i></span
+        ><small>الترتيب</small></a
+      ><a class="mobile-link" href="teams.html"
+        ><span><i data-lucide="users" aria-hidden="true"></i></span
+        ><small>الفرق</small></a
+      ><a class="mobile-link" href="scorers.html"
+        ><span
+          ><i data-lucide="chart-no-axes-column" aria-hidden="true"></i></span
+        ><small>إحصائيات اللاعبين</small></a
+      ><a class="mobile-link" href="admin.html"
+        ><span><i data-lucide="shield-check" aria-hidden="true"></i></span
+        ><small>الإدارة</small></a
+      >
+    </nav>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.env.example.js"></script>
+    <script src="app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script>
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    </script>
+  </body>
+</html>
