@@ -685,3 +685,10 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
  .mobile-qf-pair .bracket-side{font-size:10px;overflow-wrap:anywhere}
 }
 @media(min-width:761px) and (max-width:1000px){.standings-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.standings-card th,.standings-card td{padding:9px 7px}}
+
+/* Manual refresh controls */
+.refresh-row{display:flex;justify-content:flex-start;margin:12px 0 16px}
+.refresh-row button{border:0;border-radius:10px;padding:10px 16px;background:var(--primary,#16834a);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.refresh-row button:disabled{opacity:.65;cursor:wait}
+
+.delete-admin-card{grid-column:1/-1;border-color:#f0d6d6}.delete-admin-card .field-hint{display:block;line-height:1.8;margin-top:12px}

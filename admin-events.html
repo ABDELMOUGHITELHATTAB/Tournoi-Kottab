@@ -89,10 +89,96 @@
       </section>
       <div class="admin-tabs">
         <a href="admin-events.html" class="active">أحداث المباريات</a
-        ><a href="admin-register.html">تسجيل الفرق واللاعبين</a>
+        ><a href="admin-register.html">تسجيل الفرق واللاعبين</a><a href="#deleteAdminForms">الحذف</a>
       </div>
       <div class="notice" id="connectionNotice">جاري التحقق من الاتصال…</div>
       <section class="admin-grid" id="eventAdminForms" hidden>
+        <form id="eventForm" class="admin-card">
+          <div class="admin-card-head">
+            <span class="admin-icon"
+              ><i data-lucide="clipboard-list" aria-hidden="true"></i
+            ></span>
+            <div>
+              <h2>تسجيل حدث</h2>
+              <p>اختار المباراة والحدث واللاعب.</p>
+            </div>
+          </div>
+          <label>المباراة<select id="eventMatch" required></select></label
+          ><label
+            >نوع الحدث<select id="eventType" required>
+              <option value="goal">هدف</option>
+              <option value="own_goal">هدف عكسي</option>
+              <option value="yellow">بطاقة صفراء</option>
+              <option value="red">بطاقة حمراء</option>
+              <option value="second_yellow">بطاقتان صفراوان (طرد)</option>
+              <option value="injury">إصابة</option>
+            </select></label
+          ><label
+            >الفريق المرتبط بالحدث<select
+              id="eventTeam"
+              required
+            ></select></label
+          ><label>اللاعب<select id="eventPlayer" required></select></label>
+          <div id="goalOptions">
+            <label
+              >نوع الهدف<select id="goalMethod">
+                <option value="normal">هدف عادي</option>
+                <option value="penalty">ضربة جزاء</option>
+                <option value="free_kick">ركلة حرة</option>
+              </select></label
+            ><label
+              >صاحب الأسيست<select id="eventAssist">
+                <option value="">بدون أسيست</option>
+              </select></label
+            >
+          </div>
+          <div class="form-grid">
+            <label
+              >وقت الحدث
+              <input
+                id="eventMinute"
+                type="text"
+                value="يتحدد تلقائياً من المؤقت"
+                readonly
+                aria-readonly="true" /></label
+            ><label
+              >الوقت بدل الضائع<input
+                id="eventAddedTime"
+                type="number"
+                min="0"
+                max="15"
+                placeholder="مثال: 2 لعرض 20+2′"
+            /></label>
+          </div>
+          <label
+            >ملاحظة <span class="field-hint">اختياري، مثل وصف الإصابة</span
+            ><input
+              id="eventDescription"
+              maxlength="160"
+              placeholder="تفاصيل إضافية" /></label
+          ><button class="btn btn-green full" type="submit">تسجيل الحدث</button>
+        </form>
+
+        <section class="admin-card delete-admin-card" id="deleteAdminForms" hidden>
+          <div class="admin-card-head">
+            <span class="admin-icon"><i data-lucide="trash-2" aria-hidden="true"></i></span>
+            <div><h2>الحذف من قاعدة البيانات</h2><p>اختار نوع العنصر ثم العنصر المراد حذفه. الحذف نهائي ويطلب التأكيد.</p></div>
+          </div>
+          <label>نوع العنصر
+            <select id="deleteKind">
+              <option value="events">أحداث المباريات</option>
+              <option value="players">اللاعبون</option>
+              <option value="matches">المباريات</option>
+              <option value="teams">الفرق</option>
+              <option value="lineups">تشكيلات الفرق</option>
+            </select>
+          </label>
+          <label>العنصر
+            <select id="deleteTarget"><option value="">جاري تحميل العناصر…</option></select>
+          </label>
+          <button class="btn btn-outline-danger full" id="deleteSelected" type="button">حذف العنصر المحدد نهائياً</button>
+          <p class="field-hint">حذف مباراة يحذف أحداثها المرتبطة. حذف لاعب يحافظ على الحدث القديم ويزيل فقط ربطه بمعرّف اللاعب. حذف فريق يحذف مبارياته ولاعبيه وتشكيلاته المرتبطة.</p>
+        </section>
         <section class="section-block phase-admin" id="matchPhaseAdmin">
           <div class="admin-card">
             <div class="admin-card-head">
@@ -206,71 +292,7 @@
             حفظ تشكيلة الفريق
           </button>
         </form>
-        <form id="eventForm" class="admin-card">
-          <div class="admin-card-head">
-            <span class="admin-icon"
-              ><i data-lucide="clipboard-list" aria-hidden="true"></i
-            ></span>
-            <div>
-              <h2>تسجيل حدث</h2>
-              <p>اختار المباراة والحدث واللاعب.</p>
-            </div>
-          </div>
-          <label>المباراة<select id="eventMatch" required></select></label
-          ><label
-            >نوع الحدث<select id="eventType" required>
-              <option value="goal">هدف</option>
-              <option value="own_goal">هدف عكسي</option>
-              <option value="yellow">بطاقة صفراء</option>
-              <option value="red">بطاقة حمراء</option>
-              <option value="second_yellow">بطاقتان صفراوان (طرد)</option>
-              <option value="injury">إصابة</option>
-            </select></label
-          ><label
-            >الفريق المرتبط بالحدث<select
-              id="eventTeam"
-              required
-            ></select></label
-          ><label>اللاعب<select id="eventPlayer" required></select></label>
-          <div id="goalOptions">
-            <label
-              >نوع الهدف<select id="goalMethod">
-                <option value="normal">هدف عادي</option>
-                <option value="penalty">ضربة جزاء</option>
-                <option value="free_kick">ركلة حرة</option>
-              </select></label
-            ><label
-              >صاحب الأسيست<select id="eventAssist">
-                <option value="">بدون أسيست</option>
-              </select></label
-            >
-          </div>
-          <div class="form-grid">
-            <label
-              >وقت الحدث
-              <input
-                id="eventMinute"
-                type="text"
-                value="يتحدد تلقائياً من المؤقت"
-                readonly
-                aria-readonly="true" /></label
-            ><label
-              >الوقت بدل الضائع<input
-                id="eventAddedTime"
-                type="number"
-                min="0"
-                max="15"
-                placeholder="مثال: 2 لعرض 20+2′"
-            /></label>
-          </div>
-          <label
-            >ملاحظة <span class="field-hint">اختياري، مثل وصف الإصابة</span
-            ><input
-              id="eventDescription"
-              maxlength="160"
-              placeholder="تفاصيل إضافية" /></label
-          ><button class="btn btn-green full" type="submit">تسجيل الحدث</button>
-        </form>
+
         <section class="admin-card">
           <div class="admin-card-head">
             <span class="admin-icon"
