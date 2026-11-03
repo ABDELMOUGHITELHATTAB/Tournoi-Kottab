@@ -696,29 +696,46 @@ function fillEventTeam() {
   );
   fillEventPlayers();
 }
-function fillEventPlayers() {
-  const tid = document.getElementById("eventTeam")?.value;
-  const ps = data.players.filter(
-    (p) => String(p.team_id) === String(tid) && p.active !== false,
-  );
-  fillSelect(
-    "eventPlayer",
-    ps,
-    (p) => p.id,
-    (p) => p.full_name,
-    "اختار اللاعب",
-  );
-  const assist = document.getElementById("eventAssist");
-  if (assist) {
-    const current = assist.value;
-    assist.innerHTML =
-      '<option value="">بدون أسيست</option>' +
-      ps
-        .map((p) => `<option value="${esc(p.id)}">${esc(p.full_name)}</option>`)
-        .join("");
-    if (ps.some((p) => String(p.id) === String(current)))
-      assist.value = current;
-  }
+function fillEventPlayers(){
+    const tid = document.getElementById('eventTeam')?.value;
+
+    const ps = data.players.filter(p =>
+        String(p.team_id) === String(tid) &&
+        p.active !== false
+    );
+
+    fillSelect(
+        'eventPlayer',
+        ps,
+        p => p.id,
+        p => p.full_name,
+        'اختار اللاعب'
+    );
+
+    const playerSelect = document.getElementById('eventPlayer');
+
+    if (playerSelect) {
+        playerSelect.insertAdjacentHTML(
+            'beforeend',
+            '<option value="borrowed">اللاعب المعار</option>'
+        );
+    }
+
+    const assist = document.getElementById('eventAssist');
+
+    if (assist) {
+        const current = assist.value;
+
+        assist.innerHTML =
+            '<option value="">بدون أسيست</option>' +
+            ps.map(p =>
+                `<option value="${esc(p.id)}">${esc(p.full_name)}</option>`
+            ).join('');
+
+        if (ps.some(p => String(p.id) === String(current))) {
+            assist.value = current;
+        }
+    }
 }
 const lineupPositions = {
   "2-2-1": [
@@ -1561,7 +1578,7 @@ if (eventForm)
     }
     const minute = liveMinute(m),
       added_time = addedRaw ? Number(addedRaw) : null,
-      p = player(player_id),
+      p = player_id === 'borrowed' ? null : player(player_id),
       assist = player(assist_player_id);
     if (!Number.isInteger(minute) || minute < 1 || minute > 45) {
       toast(
@@ -1585,8 +1602,10 @@ if (eventForm)
     const payload = {
       match_id: m.id,
       team_id,
-      player_id,
-      player_name: p?.full_name || null,
+      player_id: player_id === 'borrowed' ? null : player_id,
+      player_name: player_id === 'borrowed'
+    ? 'اللاعب المعار'
+    : p?.full_name || null,
       event_type: type,
       minute,
       added_time,
