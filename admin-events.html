@@ -89,7 +89,7 @@
       </section>
       <div class="admin-tabs">
         <a href="admin-events.html" class="active">أحداث المباريات</a
-        ><a href="admin-register.html">تسجيل الفرق واللاعبين</a><a href="#deleteAdminForms">الحذف</a>
+        ><a href="admin-register.html">تسجيل الفرق واللاعبين</a><a href="#deleteAdminSection">الحذف</a>
       </div>
       <div class="notice" id="connectionNotice">جاري التحقق من الاتصال…</div>
       <section class="admin-grid" id="eventAdminForms" hidden>
@@ -158,27 +158,6 @@
               placeholder="تفاصيل إضافية" /></label
           ><button class="btn btn-green full" type="submit">تسجيل الحدث</button>
         </form>
-
-        <section class="admin-card delete-admin-card" id="deleteAdminForms" hidden>
-          <div class="admin-card-head">
-            <span class="admin-icon"><i data-lucide="trash-2" aria-hidden="true"></i></span>
-            <div><h2>الحذف من قاعدة البيانات</h2><p>اختار نوع العنصر ثم العنصر المراد حذفه. الحذف نهائي ويطلب التأكيد.</p></div>
-          </div>
-          <label>نوع العنصر
-            <select id="deleteKind">
-              <option value="events">أحداث المباريات</option>
-              <option value="players">اللاعبون</option>
-              <option value="matches">المباريات</option>
-              <option value="teams">الفرق</option>
-              <option value="lineups">تشكيلات الفرق</option>
-            </select>
-          </label>
-          <label>العنصر
-            <select id="deleteTarget"><option value="">جاري تحميل العناصر…</option></select>
-          </label>
-          <button class="btn btn-outline-danger full" id="deleteSelected" type="button">حذف العنصر المحدد نهائياً</button>
-          <p class="field-hint">حذف مباراة يحذف أحداثها المرتبطة. حذف لاعب يحافظ على الحدث القديم ويزيل فقط ربطه بمعرّف اللاعب. حذف فريق يحذف مبارياته ولاعبيه وتشكيلاته المرتبطة.</p>
-        </section>
         <section class="section-block phase-admin" id="matchPhaseAdmin">
           <div class="admin-card">
             <div class="admin-card-head">
@@ -292,7 +271,6 @@
             حفظ تشكيلة الفريق
           </button>
         </form>
-
         <section class="admin-card">
           <div class="admin-card-head">
             <span class="admin-icon"
@@ -304,6 +282,29 @@
             </div>
           </div>
           <div class="event-log" id="eventLog"></div>
+        </section>
+        <section class="admin-card delete-admin-card" id="deleteAdminSection">
+          <div class="admin-card-head">
+            <span class="admin-icon"><i data-lucide="trash-2" aria-hidden="true"></i></span>
+            <div>
+              <h2>إدارة الحذف</h2>
+              <p>حذف الأحداث واللاعبين والمباريات والفرق والتشكيلات المسجلة.</p>
+            </div>
+          </div>
+          <div class="security-note">الحذف نهائي. حذف فريق يزيل مبارياته وأحداثها ولاعبيه وتشكيلته. حذف لاعب يبقي اسم اللاعب محفوظاً داخل الأحداث القديمة. هذه الخاصية متاحة لحساب admin فقط.</div>
+          <label>شنو بغيتي تحذف؟
+            <select id="deleteKind">
+              <option value="events">حدث من أحداث المباريات</option>
+              <option value="players">لاعب</option>
+              <option value="matches">مباراة</option>
+              <option value="teams">فريق (مع بياناته المرتبطة)</option>
+              <option value="lineups">تشكيلة فريق</option>
+            </select>
+          </label>
+          <label>اختار العنصر
+            <select id="deleteTarget"><option value="">اختار العنصر المراد حذفه</option></select>
+          </label>
+          <div class="delete-panel-footer"><small id="deleteCount">0 عنصر</small><button type="button" class="btn btn-outline-danger" id="deleteSelectedBtn">حذف العنصر المحدد</button></div>
         </section>
       </section>
     </main>
