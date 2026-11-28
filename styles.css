@@ -693,3 +693,81 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 
 /* Admin deletion and team match history */
 .delete-admin-card{grid-column:1/-1;border:1px solid #f0d7d7}.delete-panel-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}.delete-panel-footer small{color:var(--muted)}.team-match-history{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.team-history-card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface,#fff)}.team-history-card .match-meta{display:flex;justify-content:space-between;gap:8px}.team-history-card .match-teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin:12px 0}.team-history-card .match-teams>span{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;min-width:0;font-size:12px}.team-history-card .match-teams .team-logo{width:34px;height:34px}.team-history-card .match-teams strong{font-size:18px;white-space:nowrap}.team-history-card .match-date{display:block;margin:0;text-align:center}@media(max-width:640px){.team-match-history{grid-template-columns:1fr}.delete-panel-footer{align-items:stretch;flex-direction:column}.delete-panel-footer .btn{width:100%}}
+
+/* تحديثات الترتيب والمباريات */
+.match-more-wrap{grid-column:1/-1;display:flex;justify-content:center;padding:8px 0 18px}
+.match-more-wrap .btn{min-width:190px}
+.bracket-match{border:1.5px solid #cbd9d0;box-shadow:0 5px 16px #102e1b12;padding:12px}
+.bracket-side{min-height:43px;background:#f1f7f3;border:1px solid #e1ebe4;font-weight:700;font-size:13px}
+.bracket-side>span>span{font-weight:800}
+.bracket-side img,.bracket-side .team-logo{width:27px;height:27px;flex-basis:27px}
+.bracket-side.bracket-winner{border:2px solid #16834e}
+.admin-card .field-hint{display:block;color:var(--muted);line-height:1.7;margin-top:8px}
+@media(max-width:700px){.bracket-side{font-size:12px}.bracket-side img,.bracket-side .team-logo{width:23px;height:23px;flex-basis:23px}}
+
+
+/* Official qualifiers presentation + admin removal */
+.qualified-showcase{margin:0 0 22px;padding:18px;border:1px solid #cfe5d6;border-radius:20px;background:linear-gradient(145deg,#f5fbf6,#eaf6ee)}
+.qualified-showcase-head{margin-bottom:14px}.qualified-showcase-head h3{margin:4px 0;font-size:20px;color:#145b37}.qualified-showcase-head p{margin:0;color:#63766a;font-size:12px}
+.qualified-group-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.qualified-group-card{min-width:0;padding:12px;border:1px solid #d6e7db;border-radius:14px;background:#fff;box-shadow:0 4px 14px #164b2b0b}
+.qualified-group-card h4{margin:0 0 10px;color:#1a603d;font-size:14px}
+.qualified-team{display:grid;grid-template-columns:24px 28px minmax(0,1fr);align-items:center;gap:6px;padding:8px 6px;border-radius:10px;background:#f5f7f5;margin-top:6px;min-height:45px}
+.qualified-team.is-qualified{background:#edf8f0;border:1px solid #d2ead9}.qualified-team strong{font-size:12px;overflow-wrap:anywhere}.qualified-team small{grid-column:2/4;color:#718076;font-size:9px;margin-top:-4px}
+.qualified-team .team-logo{width:26px;height:26px;flex-basis:26px}.qualified-place{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:11px;font-weight:900;background:#e2e8e3;color:#53645a}.qualified-place.first{background:#fff0c4;color:#916000}.qualified-place.second{background:#e4e9ef;color:#526274}.qualified-placeholder{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e7eee9;color:#78877d}
+.qualifier-admin-list{display:grid;gap:9px}.qualifier-admin-row{display:grid;grid-template-columns:100px minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--surface,#fff)}.qualifier-admin-group{font-weight:800}.qualifier-admin-teams{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}.qualifier-remove-btn{white-space:nowrap;background:#fff1f1!important;color:#a52e2e!important;border:1px solid #efcccc!important}
+@media(max-width:850px){.qualified-group-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.qualified-showcase{padding:12px}.qualified-group-grid{grid-template-columns:1fr 1fr;gap:7px}.qualified-group-card{padding:9px}.qualified-team{grid-template-columns:20px 24px minmax(0,1fr);gap:4px;padding:7px 4px}.qualified-team strong{font-size:10px}.qualified-team .team-logo,.qualified-placeholder{width:22px;height:22px;flex-basis:22px}.qualified-admin-row{grid-template-columns:1fr;gap:7px}.qualifier-admin-teams{gap:8px;font-size:12px}.qualifier-remove-btn{width:100%}}
+
+
+/* Desktop fix: improve readability and alignment of qualified teams */
+@media (min-width: 851px) {
+  .qualified-group-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .qualified-group-card {
+    padding: 16px;
+  }
+}
+.qualified-team {
+  grid-template-columns: 26px 32px minmax(0, 1fr);
+  column-gap: 9px;
+  row-gap: 2px;
+  min-height: 58px;
+  padding: 9px 10px;
+  text-align: start;
+}
+.qualified-team strong {
+  min-width: 0;
+  line-height: 1.55;
+  font-size: 13px;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+  text-align: start;
+}
+.qualified-team small {
+  grid-column: 3 / 4;
+  margin-top: 0;
+  line-height: 1.4;
+  font-size: 10px;
+  text-align: start;
+}
+.qualified-team .team-logo,
+.qualified-placeholder {
+  width: 30px;
+  height: 30px;
+  flex-basis: 30px;
+}
+@media (max-width: 560px) {
+  .qualified-team {
+    grid-template-columns: 20px 24px minmax(0, 1fr);
+    column-gap: 4px;
+    padding: 7px 4px;
+  }
+  .qualified-team strong { font-size: 10px; }
+  .qualified-team small { grid-column: 3 / 4; font-size: 9px; }
+  .qualified-team .team-logo,
+  .qualified-placeholder { width: 22px; height: 22px; flex-basis: 22px; }
+}

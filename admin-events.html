@@ -158,6 +158,28 @@
               placeholder="تفاصيل إضافية" /></label
           ><button class="btn btn-green full" type="submit">تسجيل الحدث</button>
         </form>
+        <form id="qualificationForm" class="admin-card">
+          <div class="admin-card-head"><span class="admin-icon">🏆</span><div><h2>تحديد الفرق المتأهلة</h2><p>اختار يدوياً صاحب المركز الأول والثاني في كل مجموعة. الاختيار هو الذي يظهر في رسم الأدوار الإقصائية.</p></div></div>
+          <label>المجموعة<select id="qualifierGroup" required></select></label>
+          <label>المتأهل الأول<select id="qualifierFirst" required></select></label>
+          <label>المتأهل الثاني<select id="qualifierSecond" required></select></label>
+          <button class="btn btn-green full" type="submit">حفظ المتأهلين</button>
+          <small class="field-hint">يمكن تغيير الاختيار لاحقاً. لن يتم التأهل تلقائياً حسب عدد المباريات.</small>
+        </form>
+        <section class="admin-card qualifier-current-admin">
+          <div class="admin-card-head"><span class="admin-icon">📋</span><div><h2>المتأهلون المسجلون</h2><p>راجع الاختيارات الحالية، ويمكنك حذف تأهل أي مجموعة دون حذف الفريق أو مبارياته.</p></div></div>
+          <div id="qualifierCurrentList" class="qualifier-admin-list"><p class="field-hint">لا توجد اختيارات محفوظة بعد.</p></div>
+        </section>
+        <form id="adjustmentForm" class="admin-card">
+          <div class="admin-card-head"><span class="admin-icon">−</span><div><h2>خصم أهداف ونقاط من فريق</h2><p>سجل خصماً على رصيد الفريق. الخصومات تُجمع وتظهر مباشرة في ترتيب المجموعة.</p></div></div>
+          <label>الفريق<select id="adjustmentTeam" required></select></label>
+          <div class="form-grid">
+            <label>خصم الأهداف<input id="deductGoals" type="number" min="0" step="1" value="0" required /></label>
+            <label>خصم النقاط<input id="deductPoints" type="number" min="0" step="1" value="0" required /></label>
+          </div>
+          <label>سبب الخصم<input id="adjustmentReason" maxlength="180" required placeholder="مثال: عقوبة من اللجنة المنظمة" /></label>
+          <button class="btn btn-green full" type="submit">تطبيق الخصم</button>
+        </form>
         <section class="section-block phase-admin" id="matchPhaseAdmin">
           <div class="admin-card">
             <div class="admin-card-head">
@@ -299,6 +321,7 @@
               <option value="matches">مباراة</option>
               <option value="teams">فريق (مع بياناته المرتبطة)</option>
               <option value="lineups">تشكيلة فريق</option>
+              <option value="adjustments">خصم نقاط أو أهداف</option>
             </select>
           </label>
           <label>اختار العنصر
