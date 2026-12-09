@@ -969,3 +969,32 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
     padding:2px 7px!important;
   }
 }
+
+
+/* Refined qualifier colors: subtle row tint, gold first, silver second */
+.standings-card tbody tr.qualified-standing-row>td{
+  background:#f0f6f2!important;
+  color:#244b38!important;
+  border-top:1px solid #e1ece5!important;
+  border-bottom:1px solid #e1ece5!important;
+}
+.standings-card tbody tr.qualified-standing-row>td:first-child,
+.standings-card tbody tr.qualified-standing-row>td:last-child{
+  color:#28734f!important;
+}
+.standings-card tbody tr.qualified-standing-row .team-name-cell .team-link,
+.standings-card tbody tr.qualified-standing-row .team-name-cell .team-link span,
+.standings-card tbody tr.qualified-standing-row>td strong,
+.standings-card tbody tr.qualified-standing-row .rank{
+  color:#244b38!important;
+}
+.standings-card .qualification-tag[title="المتأهل الأول"]{
+  background:#fff3cf!important;
+  border:1px solid #e8cf86!important;
+  color:#8a6416!important;
+}
+.standings-card .qualification-tag[title="المتأهل الثاني"]{
+  background:#edf0f3!important;
+  border:1px solid #cbd2da!important;
+  color:#586575!important;
+}
