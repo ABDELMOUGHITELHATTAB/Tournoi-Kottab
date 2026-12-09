@@ -771,3 +771,72 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
   .qualified-team .team-logo,
   .qualified-placeholder { width: 22px; height: 22px; flex-basis: 22px; }
 }
+
+
+/* Premium manual qualification highlight — visual only */
+.standings-card tbody tr.qualified-standing-row>td{
+  background:linear-gradient(105deg,#103b2b 0%,#174d38 52%,#123d2e 100%);
+  color:#f7f5e9;
+  border-top:1px solid rgba(211,177,94,.62);
+  border-bottom:1px solid rgba(211,177,94,.62);
+  position:relative;
+  transition:background .25s ease,box-shadow .25s ease;
+}
+.standings-card tbody tr.qualified-standing-row>td:first-child{
+  border-right:2px solid #d6b66d;
+  color:#f1d58e;
+  font-weight:900;
+}
+.standings-card tbody tr.qualified-standing-row>td:last-child{
+  border-left:1px solid rgba(211,177,94,.48);
+}
+.standings-card tbody tr.qualified-standing-row>td:first-child,
+.standings-card tbody tr.qualified-standing-row>td:last-child{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),inset 0 -1px 0 rgba(255,255,255,.04);
+}
+.standings-card tbody tr.qualified-standing-row .team-name-cell .team-link,
+.standings-card tbody tr.qualified-standing-row .team-name-cell .team-link span{
+  color:#fff!important;
+  font-weight:800;
+}
+.standings-card tbody tr.qualified-standing-row .team-logo{
+  border:1px solid rgba(226,198,126,.72);
+  box-shadow:0 0 0 2px rgba(226,198,126,.12);
+}
+.standings-card .qualification-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  width:max-content;
+  margin:5px 0 0;
+  padding:3px 9px;
+  border:1px solid rgba(225,194,119,.72);
+  border-radius:999px;
+  background:linear-gradient(135deg,#f4e2ad,#d7b66d);
+  color:#24382d!important;
+  font-size:10px;
+  font-weight:900;
+  line-height:1.5;
+  white-space:nowrap;
+  box-shadow:0 2px 7px rgba(0,0,0,.14);
+}
+.standings-card tbody tr.qualified-standing-row:hover>td{
+  background:linear-gradient(105deg,#164a35 0%,#205b40 52%,#174832 100%);
+}
+.qualified-standing-row.qualification-celebrate>td{
+  animation:qualificationReveal 3.65s cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes qualificationReveal{
+  0%{filter:brightness(1.65);box-shadow:inset 0 0 0 2px rgba(235,204,128,.85);transform:translateY(5px)}
+  18%{filter:brightness(1.25);box-shadow:inset 0 0 18px rgba(235,204,128,.32)}
+  55%{filter:brightness(1.12);box-shadow:inset 0 0 10px rgba(235,204,128,.16)}
+  100%{filter:none;box-shadow:none;transform:translateY(0)}
+}
+@media(max-width:760px){
+  .standings-card tbody tr.qualified-standing-row>td{padding-top:11px!important;padding-bottom:11px!important}
+  .standings-card tbody tr.qualified-standing-row .team-name-cell .team-link{font-size:12px}
+  .standings-card .qualification-tag{font-size:9px;padding:3px 7px;margin-top:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  .qualified-standing-row.qualification-celebrate>td{animation:none!important}
+}
