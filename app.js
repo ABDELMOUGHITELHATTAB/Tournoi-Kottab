@@ -396,7 +396,7 @@ function setupAdminAccordion(){
 }
 function editRows(kind){
  if(kind==='teams')return data.teams;
- if(kind==='players')return data.players.filter(p=>!p.sheet_imported);
+ if(kind==='players')return data.players.filter(p=>!p.sheet_imported&&!String(p.id).startsWith('sheet-'));
  if(kind==='matches')return data.matches;
  if(kind==='events')return data.events;
  if(kind==='lineups')return data.lineups;
