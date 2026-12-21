@@ -399,7 +399,7 @@ function editRows(kind){
  if(kind==='players')return data.players.filter(p=>!p.sheet_imported&&!String(p.id).startsWith('sheet-'));
  if(kind==='matches')return data.matches;
  if(kind==='events')return data.events;
- if(kind==='lineups')return data.lineups;
+ if(kind==='lineups')return data.teams.filter(t=>data.lineups.some(x=>String(x.team_id)===String(t.id)));
  if(kind==='adjustments')return data.adjustments;
  if(kind==='qualifiers')return data.qualifiers;
  return [];
@@ -409,7 +409,7 @@ function editLabel(kind,row){
  if(kind==='players')return row.full_name+' · '+team(row.team_id).name;
  if(kind==='matches')return team(row.home_team_id).name+' ضد '+team(row.away_team_id).name+' · '+formatDate(row.scheduled_at);
  if(kind==='events'){const mm=match(row.match_id);return eventLabel(row)+' · '+(row.player_name||player(row.player_id)?.full_name||'لاعب')+' · '+(mm?team(mm.home_team_id).name+' ضد '+team(mm.away_team_id).name:'مباراة');}
- if(kind==='lineups')return team(row.team_id).name+' · '+(player(row.player_id)?.full_name||'لاعب')+' · '+(row.position||'المركز');
+ if(kind==='lineups'){const rows=data.lineups.filter(x=>String(x.team_id)===String(row.id)).sort((a,b)=>Number(a.slot)-Number(b.slot));return row.name+' · '+(rows[0]?.formation||'تشكيلة محفوظة');}
  if(kind==='adjustments')return team(row.team_id).name+' · '+(row.reason||'خصم');
  if(kind==='qualifiers')return (data.groups.find(g=>String(g.id)===String(row.group_id))?.name||'مجموعة')+' · '+team(row.first_team_id).name+' / '+team(row.second_team_id).name;
  return String(row.id);
@@ -441,9 +441,10 @@ function renderAdminEditFields(){
  if(kind==='matches')html=editSelect('edHome','الفريق الأول',teams,row.home_team_id,x=>x.name)+editSelect('edAway','الفريق الثاني',teams,row.away_team_id,x=>x.name)+'<label>مرحلة المنافسة<select id="edStage"><option value="groups" '+(row.stage==='groups'?'selected':'')+'>دور المجموعات</option><option value="quarterfinal" '+(row.stage==='quarterfinal'?'selected':'')+'>ربع النهائي</option><option value="semifinal" '+(row.stage==='semifinal'?'selected':'')+'>نصف النهائي</option><option value="final" '+(row.stage==='final'?'selected':'')+'>النهائي</option></select></label>'+editInput('edDate','موعد المباراة',row.scheduled_at?new Date(row.scheduled_at).toISOString().slice(0,16):'','datetime-local','required')+editInput('edHomeScore','أهداف الفريق الأول',row.home_score??0,'number','min="0" step="1"')+editInput('edAwayScore','أهداف الفريق الثاني',row.away_score??0,'number','min="0" step="1"')+'<label>حالة المباراة<select id="edStatus">'+['upcoming','live','finished','postponed'].map(x=>'<option value="'+x+'" '+((row.status||'upcoming')===x?'selected':'')+'>'+({upcoming:'لم تبدأ',live:'مباشرة',finished:'منتهية',postponed:'مؤجلة'}[x])+'</option>').join('')+'</select></label>';
  if(kind==='events')html=editSelect('edMatch','المباراة',matches,row.match_id,x=>team(x.home_team_id).name+' ضد '+team(x.away_team_id).name)+editSelect('edTeam','الفريق المرتبط بالحدث',teams,row.team_id,x=>x.name)+'<label>نوع الحدث<select id="edEventType">'+['goal','own_goal','yellow','red','second_yellow','injury'].map(x=>'<option value="'+x+'" '+((row.type||row.event_type)===x?'selected':'')+'>'+({goal:'هدف',own_goal:'هدف عكسي',yellow:'بطاقة صفراء',red:'بطاقة حمراء',second_yellow:'بطاقتان صفراوان',injury:'إصابة'}[x])+'</option>').join('')+'</select></label>'+editSelect('edPlayer','اللاعب',players,row.player_id,x=>x.full_name)+editInput('edMinute','الدقيقة',row.minute??1,'number','min="1" max="45"')+editInput('edAdded','الوقت بدل الضائع',row.added_time??0,'number','min="0" max="15"')+editInput('edDescription','ملاحظة',row.description||'')+'<label>نوع الهدف<select id="edGoalMethod"><option value="normal">هدف عادي</option><option value="penalty" '+(row.goal_method==='penalty'?'selected':'')+'>ضربة جزاء</option><option value="free_kick" '+(row.goal_method==='free_kick'?'selected':'')+'>ركلة حرة</option></select></label>'+editSelect('edAssist','صاحب الأسيست',players,row.assist_player_id,x=>x.full_name);
  if(kind==='adjustments')html=editSelect('edTeam','الفريق',teams,row.team_id,x=>x.name)+editInput('edGoals','خصم الأهداف',row.goals_deduction||0,'number','min="0" step="1"')+editInput('edPoints','خصم النقاط',row.points_deduction||0,'number','min="0" step="1"')+editInput('edReason','سبب الخصم',row.reason||'','text','required');
- if(kind==='lineups')html=editSelect('edTeam','الفريق',teams,row.team_id,x=>x.name)+editSelect('edPlayer','اللاعب',players,row.player_id,x=>x.full_name)+editInput('edPosition','المركز',row.position||'')+editInput('edSlot','ترتيب المركز',row.slot??0,'number','min="0" max="4"')+'<label>الخطة<select id="edFormation">'+['2-2-1','2-1-2','1-2-2','1-3-1','3-1-1','3-2','2-3','1-4','4-1'].map(x=>'<option '+(row.formation===x?'selected':'')+'>'+x+'</option>').join('')+'</select></label>';
+ if(kind==='lineups'){const rows=data.lineups.filter(x=>String(x.team_id)===String(row.id)).sort((a,b)=>Number(a.slot)-Number(b.slot)),formation=rows[0]?.formation||'2-2-1';html='<div class="admin-edit-intro">اختار الخطة، ومن بعد عيّن لاعباً لكل مركز. تقدر تبدّل التشكيلة كاملة وتحفظها مرة وحدة.</div><label>الخطة التكتيكية<select id="edFormation">'+Object.keys(lineupPositions).map(x=>'<option value="'+x+'" '+(formation===x?'selected':'')+'>'+x+'</option>').join('')+'</select></label><div id="edLineupPlayers" class="admin-edit-fields">'+(lineupPositions[formation]||lineupPositions['2-2-1']).map((position,i)=>'<label>'+esc(position)+'<select id="edLineupPlayer'+i+'"><option value="">اختار اللاعب</option>'+players.filter(p=>String(p.team_id)===String(row.id)&&p.active!==false&&p.id&&!String(p.id).startsWith('sheet-')).map(p=>'<option value="'+esc(p.id)+'" '+(String(rows[i]?.player_id||'')===String(p.id)?'selected':'')+'>'+esc(p.full_name)+'</option>').join('')+'</select></label>').join('')+'</div>';}
  if(kind==='qualifiers')html=editSelect('edFirst','المتأهل الأول',teams.filter(t=>String(t.group_id)===String(row.group_id)),row.first_team_id,x=>x.name)+editSelect('edSecond','المتأهل الثاني',teams.filter(t=>String(t.group_id)===String(row.group_id)),row.second_team_id,x=>x.name);
  box.innerHTML=html;
+ if(kind==='lineups')document.getElementById('edFormation')?.addEventListener('change',()=>{const formation=document.getElementById('edFormation').value,old=Array.from({length:5},(_,i)=>document.getElementById('edLineupPlayer'+i)?.value||''),playersForTeam=data.players.filter(p=>String(p.team_id)===String(row.id)&&p.active!==false&&p.id&&!String(p.id).startsWith('sheet-'));document.getElementById('edLineupPlayers').innerHTML=(lineupPositions[formation]||lineupPositions['2-2-1']).map((position,i)=>'<label>'+esc(position)+'<select id="edLineupPlayer'+i+'"><option value="">اختار اللاعب</option>'+playersForTeam.map(p=>'<option value="'+esc(p.id)+'" '+(String(old[i]||'')===String(p.id)?'selected':'')+'>'+esc(p.full_name)+'</option>').join('')+'</select></label>').join('');});
 }
 async function saveAdminEdit(){
  if(!isStaff()||!cloudMode||!sb){toast('خاصك تدخل بحساب إداري والاتصال بقاعدة البيانات.');return;}
@@ -456,11 +457,19 @@ async function saveAdminEdit(){
  if(kind==='matches'){if(val('edHome')===val('edAway')){toast('اختار فريقين مختلفين.');return;}table='matches';patch={home_team_id:val('edHome'),away_team_id:val('edAway'),group_id:val('edStage')==='groups'&&String(team(val('edHome')).group_id)===String(team(val('edAway')).group_id)?team(val('edHome')).group_id:null,stage:val('edStage'),scheduled_at:new Date(val('edDate')).toISOString(),home_score:Number(val('edHomeScore')),away_score:Number(val('edAwayScore')),status:val('edStatus')};}
  if(kind==='events'){table='match_events';const mm=match(val('edMatch'));if(!mm){toast('اختار المباراة.');return;}const p=player(val('edPlayer'));patch={match_id:val('edMatch'),team_id:val('edTeam'),player_id:val('edPlayer')||null,player_name:p?.full_name||row.player_name||null,event_type:val('edEventType'),minute:Number(val('edMinute')),added_time:Number(val('edAdded'))||null,description:val('edDescription').trim()||null,goal_method:['goal','own_goal'].includes(val('edEventType'))?val('edGoalMethod'):null,assist_player_id:val('edEventType')==='goal'?(val('edAssist')||null):null,assist_player_name:val('edEventType')==='goal'?(player(val('edAssist'))?.full_name||null):null};}
  if(kind==='adjustments'){table='team_standing_adjustments';patch={team_id:val('edTeam'),goals_deduction:Number(val('edGoals')),points_deduction:Number(val('edPoints')),reason:val('edReason').trim()};}
- if(kind==='lineups'){table='team_lineups';patch={team_id:val('edTeam'),player_id:val('edPlayer'),position:val('edPosition').trim(),slot:Number(val('edSlot')),formation:val('edFormation')};}
+
  try{
   const save=document.getElementById('adminEditSave');save.disabled=true;save.textContent='جاري الحفظ…';
   if(pendingImage){const uploaded=await uploadTournamentImage(pendingImage,imageFolder);patch[imageFolder==='teams'?'logo_url':'photo_url']=uploaded;}
-  if(kind==='qualifiers'){
+  if(kind==='lineups'){
+   const teamId=row.id,formation=val('edFormation'),ids=Array.from({length:5},(_,i)=>val('edLineupPlayer'+i)||'');
+   if(ids.some(x=>!x))throw new Error('اختار لاعباً لكل مركز قبل الحفظ.');
+   if(new Set(ids).size!==5)throw new Error('مايمكنش تختار نفس اللاعب أكثر من مرة.');
+   if(ids.some(id=>!data.players.some(p=>String(p.id)===String(id)&&String(p.team_id)===String(teamId)&&p.active!==false)))throw new Error('تأكد أن اللاعبين تابعين للفريق المختار ونشطين.');
+   const del=await sb.from('team_lineups').delete().eq('team_id',teamId);if(del.error)throw del.error;
+   const rows=ids.map((playerId,i)=>({team_id:teamId,player_id:playerId,position:(lineupPositions[formation]||lineupPositions['2-2-1'])[i],slot:i,formation,created_by:currentUser.id}));
+   const ins=await sb.from('team_lineups').insert(rows);if(ins.error)throw ins.error;
+  }else if(kind==='qualifiers'){
    if(val('edFirst')===val('edSecond'))throw new Error('خاصك تختار فريقين مختلفين.');
    const result=await sb.from('tournament_group_qualifiers').upsert({group_id:row.group_id,first_team_id:val('edFirst'),second_team_id:val('edSecond'),updated_by:currentUser.id,updated_at:new Date().toISOString()},{onConflict:'group_id'}).select('*').single();
    if(result.error)throw result.error;
