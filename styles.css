@@ -998,3 +998,20 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
   border:1px solid #cbd2da!important;
   color:#586575!important;
 }
+
+/* Administration accordion and edit workspace */
+.admin-accordion{grid-column:1/-1;min-width:0;border:1px solid var(--line);border-radius:16px;background:var(--surface,#fff);overflow:hidden;box-shadow:0 4px 16px rgba(15,60,35,.035)}
+.admin-accordion-summary{list-style:none;display:flex;align-items:center;gap:12px;padding:16px 19px;cursor:pointer;min-height:62px;color:var(--ink);font-weight:800}
+.admin-accordion-summary::-webkit-details-marker{display:none}
+.admin-accordion-summary:focus-visible{outline:3px solid #7bc99b;outline-offset:-3px}
+.admin-accordion-title{font-size:14px;flex:1}
+.admin-accordion-summary small{font-size:10px;color:var(--muted);font-weight:500}
+.admin-accordion-chevron{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--green-soft);color:var(--green);font-size:20px;line-height:1}
+.admin-accordion[open]>.admin-accordion-summary{border-bottom:1px solid var(--line);background:var(--surface-soft,#f6faf7)}
+.admin-accordion>.admin-card,.admin-accordion>.section-block{margin:0;border:0;border-radius:0;box-shadow:none}
+.admin-accordion>.admin-card{padding:20px}
+.admin-edit-card{grid-column:1/-1}
+.admin-edit-intro{padding:12px 14px;border-radius:12px;background:var(--green-soft);color:var(--text-soft);font-size:11px;line-height:1.8;margin:0 0 14px}
+.admin-edit-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.admin-edit-fields label{min-width:0}
+@media(max-width:760px){.admin-accordion-summary{padding:14px;gap:8px}.admin-accordion-summary small{font-size:9px}.admin-accordion>.admin-card{padding:15px}.admin-edit-fields{grid-template-columns:1fr}}
