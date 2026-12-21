@@ -249,6 +249,7 @@
           ><label
             >مرحلة المنافسة<select id="matchStage">
               <option value="groups">دور المجموعات</option>
+              <option value="quarterfinal">ربع النهائي</option>
               <option value="semifinal">نصف النهائي</option>
               <option value="final">النهائي</option>
             </select></label
@@ -294,6 +295,15 @@
             حفظ تشكيلة الفريق
           </button>
         </form>
+
+        <section class="admin-card admin-edit-card" id="adminEditSection">
+          <div class="admin-card-head"><span class="admin-icon"><i data-lucide="pencil-line" aria-hidden="true"></i></span><div><h2>تعديل البيانات المسجلة</h2><p>اختار نوع العنصر ثم العنصر نفسه، وعدّل المعلومات التي تريدها قبل الحفظ.</p></div></div>
+          <div class="admin-edit-intro">يمكن تعديل الفرق واللاعبين والمباريات والأحداث والتشكيلات والخصومات والمتأهلين دون حذف العنصر وإعادة إنشائه.</div>
+          <label>نوع العنصر<select id="adminEditType"><option value="teams">فريق</option><option value="players">لاعب</option><option value="matches">مباراة</option><option value="events">حدث مباراة</option><option value="lineups">تشكيلة</option><option value="adjustments">خصم أهداف أو نقاط</option><option value="qualifiers">المتأهلون</option></select></label>
+          <label>العنصر المراد تعديله<select id="adminEditTarget"><option value="">اختار العنصر</option></select></label>
+          <div id="adminEditFields" class="admin-edit-fields"><p class="field-hint">اختار العنصر لعرض المعلومات القابلة للتعديل.</p></div>
+          <button type="button" class="btn btn-green full" id="adminEditSave" disabled>حفظ التعديلات</button>
+        </section>
         <section class="admin-card">
           <div class="admin-card-head">
             <span class="admin-icon"
