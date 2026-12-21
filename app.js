@@ -450,15 +450,16 @@ async function saveAdminEdit(){
  const kind=document.getElementById('adminEditType')?.value,id=document.getElementById('adminEditTarget')?.value,row=editRows(kind).find(r=>String(r.id??r.group_id)===String(id));
  if(!row){toast('اختار العنصر المراد تعديله.');return;}
  const val=id=>document.getElementById(id)?.value;
- let table,patch={};
- if(kind==='teams'){table='teams';patch={name:val('edName').trim(),group_id:val('edGroup'),short_name:val('edShort').trim()||val('edName').trim().slice(0,2)};const f=document.getElementById('edTeamLogo')?.files?.[0];if(f)patch.logo_url=await uploadTournamentImage(f,'teams');}
- if(kind==='players'){table='players';patch={full_name:val('edName').trim(),team_id:val('edTeam'),is_captain:val('edCaptain')==='true',active:val('edActive')==='true'};const f=document.getElementById('edPlayerPhoto')?.files?.[0];if(f)patch.photo_url=await uploadTournamentImage(f,'players');}
+ let table,patch={},pendingImage=null,imageFolder=null,previousImage=null;
+ if(kind==='teams'){table='teams';patch={name:val('edName').trim(),group_id:val('edGroup'),short_name:val('edShort').trim()||val('edName').trim().slice(0,2)};pendingImage=document.getElementById('edTeamLogo')?.files?.[0]||null;imageFolder='teams';previousImage=row.logo_url;}
+ if(kind==='players'){table='players';patch={full_name:val('edName').trim(),team_id:val('edTeam'),is_captain:val('edCaptain')==='true',active:val('edActive')==='true'};pendingImage=document.getElementById('edPlayerPhoto')?.files?.[0]||null;imageFolder='players';previousImage=row.photo_url;}
  if(kind==='matches'){if(val('edHome')===val('edAway')){toast('اختار فريقين مختلفين.');return;}table='matches';patch={home_team_id:val('edHome'),away_team_id:val('edAway'),group_id:val('edStage')==='groups'&&String(team(val('edHome')).group_id)===String(team(val('edAway')).group_id)?team(val('edHome')).group_id:null,stage:val('edStage'),scheduled_at:new Date(val('edDate')).toISOString(),home_score:Number(val('edHomeScore')),away_score:Number(val('edAwayScore')),status:val('edStatus')};}
  if(kind==='events'){table='match_events';const mm=match(val('edMatch'));if(!mm){toast('اختار المباراة.');return;}const p=player(val('edPlayer'));patch={match_id:val('edMatch'),team_id:val('edTeam'),player_id:val('edPlayer')||null,player_name:p?.full_name||row.player_name||null,event_type:val('edEventType'),minute:Number(val('edMinute')),added_time:Number(val('edAdded'))||null,description:val('edDescription').trim()||null,goal_method:['goal','own_goal'].includes(val('edEventType'))?val('edGoalMethod'):null,assist_player_id:val('edEventType')==='goal'?(val('edAssist')||null):null,assist_player_name:val('edEventType')==='goal'?(player(val('edAssist'))?.full_name||null):null};}
  if(kind==='adjustments'){table='team_standing_adjustments';patch={team_id:val('edTeam'),goals_deduction:Number(val('edGoals')),points_deduction:Number(val('edPoints')),reason:val('edReason').trim()};}
  if(kind==='lineups'){table='team_lineups';patch={team_id:val('edTeam'),player_id:val('edPlayer'),position:val('edPosition').trim(),slot:Number(val('edSlot')),formation:val('edFormation')};}
  try{
   const save=document.getElementById('adminEditSave');save.disabled=true;save.textContent='جاري الحفظ…';
+  if(pendingImage){const uploaded=await uploadTournamentImage(pendingImage,imageFolder);patch[imageFolder==='teams'?'logo_url':'photo_url']=uploaded;}
   if(kind==='qualifiers'){
    if(val('edFirst')===val('edSecond'))throw new Error('خاصك تختار فريقين مختلفين.');
    const result=await sb.from('tournament_group_qualifiers').upsert({group_id:row.group_id,first_team_id:val('edFirst'),second_team_id:val('edSecond'),updated_by:currentUser.id,updated_at:new Date().toISOString()},{onConflict:'group_id'}).select('*').single();
@@ -466,6 +467,7 @@ async function saveAdminEdit(){
   }else{
    if(kind==='events'&&row.player_name==='اللاعب المعار'&&val('edPlayer'))patch.player_name=player(val('edPlayer'))?.full_name||null;
    const result=await sb.from(table).update(patch).eq('id',row.id);if(result.error)throw result.error;
+   if(pendingImage&&previousImage)await cleanupTournamentImages([previousImage]);
    if(kind==='events'&&['goal','own_goal',row.type||row.event_type].some(t=>['goal','own_goal'].includes(t))){await recalculateMatchScore(row.match_id);if(val('edMatch')!==String(row.match_id))await recalculateMatchScore(val('edMatch'));}
   }
   await loadCloud();renderAll();fillAdminEditTargets();toast('تحفظات التعديلات وتحدثات البيانات.');
