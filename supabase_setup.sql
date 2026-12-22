@@ -36,7 +36,7 @@ create table if not exists public.matches (
   home_team_id uuid not null references public.teams(id),
   away_team_id uuid not null references public.teams(id),
   group_id text references public.groups(id) on delete set null,
-  stage text not null default 'groups' check (stage in ('groups','semifinal','final')),
+  stage text not null default 'groups' check (stage in ('groups','quarterfinal','semifinal','final')),
   scheduled_at timestamptz,
   venue text,
   status text not null default 'upcoming' check (status in ('upcoming','live','finished','postponed','cancelled')),
